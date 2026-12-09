@@ -1,5 +1,11 @@
 # Changelog
 
+* December 9th, 2026:
+ 1. Updated the DRAC Fir HPC module instructions to the `StdEnv/2026`
+    stack and the saved `scimods` Lmod collection.
+ 2. Added `cdo`, `eccodes`, and `netcdf-fortran` to the documented
+    collection.
+
 * March 30th, 2024:
  1. The `scipy-stack/2023b` and `ipykernel/2023b` module have been
     moved to the end of the `module load [....]` command, as it

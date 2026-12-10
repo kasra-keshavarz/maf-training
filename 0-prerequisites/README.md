@@ -55,6 +55,7 @@ $HOME/github-repos/gistool/extract-gis.sh --dataset=copernicus-glo30 \
   --prefix=nepal_ \
   --cache=$HOME/scratch/nepal/cache \
   --cluster=$HOME/github-repos/gistool/etc/clusters/drac.json
+  -j;
 ```
 
 GISTool selects the 45 Copernicus tiles that overlap the bounding box,

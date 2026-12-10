@@ -41,11 +41,18 @@ Scripts live in `code/`. **Do not edit them for a new watershed.** A new study i
 
 ### 1. Clone and compile TauDEM
 
-Once per user, on FIR, from a **compute node**. If you update TauDEM, recompile.
+Once per user on FIR. **Clone on a login node.** Compile on a **compute node**. If you update TauDEM, recompile.
+
+On a login node:
+
+```bash
+git clone https://github.com/dtarb/TauDEM.git $HOME/github-repos/TauDEM
+```
+
+On a compute node:
 
 ```bash
 module restore scimods
-git clone https://github.com/dtarb/TauDEM.git $HOME/github-repos/TauDEM
 cd $HOME/github-repos/TauDEM
 mv config.cmake config.cmake.arm
 mkdir build && cd build
@@ -81,6 +88,8 @@ which pitremove
 ---
 
 ### 3. Clone the Lake Delineation Tool
+
+On a **login node**:
 
 ```bash
 cd ~/github-repos
@@ -205,4 +214,5 @@ From a login node, `sbatch` defaults to the `study_settings.py` in your **curren
 ## Questions
 
 - Tool: [github.com/T-Thomp/LakeDelineationTool](https://github.com/T-Thomp/LakeDelineationTool)  
+- TauDEM: [github.com/dtarb/TauDEM](https://github.com/dtarb/TauDEM)  
 - Contact: Tyler Thompson

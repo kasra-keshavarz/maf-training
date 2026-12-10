@@ -131,13 +131,13 @@ Recommended: set `LAKE_DELINEATION_ROOT` to the study folder.
 ```python
 from pathlib import Path
 
-LAKE_DELINEATION_ROOT = Path.home() / "scratch" / "OSM" / "southSaskDelineation" / "bow-calgary"
+LAKE_DELINEATION_ROOT = Path("root/folder/path").expanduser()
 
-INPUT_DEM = Path.home() / "scratch" / "OSM" / "burned" / "bow-bassano-elv_burned.tif"
+INPUT_DEM = Path("path/to/dem.tif").expanduser()
 STREAM_THRESHOLD = 5555
 MIN_SUB_AREA = 100.0
 
-INPUT_LAKES = Path.home() / "projects" / "def-alpie_cpu" / "shared_data" / "hydrolake" / "HydroLAKES_polys_v10.shp"
+INPUT_LAKES = Path("path/to/lakes.shp").expanduser()
 LAKE_COLUMNS = {
     "id": "Hylak_id",
     "area": "Lake_area",
@@ -150,7 +150,7 @@ LAKE_TYPES_MUST_MATCH = False
 INPUT_GAUGES = [
     {
         "name": "HYDAT",
-        "path": Path.home() / "projects" / "def-alpie_cpu" / "shared_data" / "Hydat.sqlite3",
+        "path": Path("path/to/hydat.sqlite3").expanduser(),
     },
     # {"name": "provincial", "path": Path("provincial_gauges.shp"),
     #  "columns": {"id": "STN_ID", "name": "STN_NAME"}},

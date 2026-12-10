@@ -4,6 +4,18 @@
 *Nepal and its major rivers. Basemap: NASA/MODIS (October 2002, public
 domain); rivers: HydroRIVERS; borders: Natural Earth.*
 
+# Getting started
+Due to the way JupyterLab is configured on Fir, the Python virtual
+environment has to be set up from a **login node**. Before doing anything
+else, connect to one:
+```console
+ssh login1
+```
+> [!NOTE]
+> You will need your Digital Research Alliance of Canada's password and
+> Multi-Factor Authentication (e.g., Duo Mobile) to log in. All following
+> commands should be run from this login-node session.
+
 # Library requirements
 ## General
 Certain libraries and binary executables are necessary to run the
@@ -92,20 +104,6 @@ To download this repository on the `$HOME` directory:
 git clone https://github.com/kasra-keshavarz/maf-training.git $HOME/github-repos/maf
 ```
 
-> [!NOTE]
-> Due to the way JupyterLab is configured on Fir, we have to
-> briefly switch to a **login node** to configure a Python
-> virtual environment. This added step is feasible with the
-> prompt below. Please note that you will need your 
-> Digital Research Alliance of Canada's password and your
-> Multi-Factor Authentication (e.g., Duo Mobile) to login.
-
-In order to switch to a login node on Fir, you can `ssh` directly
-to such node:
-```console
-ssh login1
-```
-
 > [!TIP]
 > If you have previously attempted making the same virtual environment
 > and would like a fresh start, move or delete the previous one. For
@@ -113,7 +111,7 @@ ssh login1
 > You may also remove the associated Jupyter kernel with
 > `jupyter kernelspec remove scienv` command.
 
-After switching to a login node, load the module collection and create the
+From the login-node session, load the module collection and create the
 virtual environment. The `--system-site-packages` flag is required so the
 binary packages provided by the modules are visible inside the environment:
 ```console

@@ -120,15 +120,15 @@ module restore scimods
 
 # Python requirements
 ## General
-The following list of Python packages are required to run much of the
-workflows in this repository. The [requirements_fir.txt](./0-prerequisites/requirements_fir.txt)
-file describes the packages necessary to run the workflows.
+The [requirements_fir.txt](./0-prerequisites/requirements_fir.txt) file is
+an exact lock of the packages installed inside the virtual environment. The
+binary packages from the `scimods` collection (NumPy, SciPy, GDAL, netCDF4,
+MPI, etc.) are provided by the modules and are not duplicated in the lock.
 
 > [!NOTE]
 > The `scienv` environment must be created with `--system-site-packages`
-> after loading the `scimods` collection. This makes the binary packages
-> provided by the modules (NumPy, SciPy, GDAL, netCDF4, MPI, etc.)
-> available inside the virtual environment.
+> after loading the `scimods` collection. The lock file is installed with
+> `--no-deps`; this is intentional and reproduces the exact venv layer.
 
 To download this repository on the `$HOME` directory:
 ```console
@@ -174,11 +174,13 @@ And your shell prompt, should look like this:
 (scienv) foo@bar: ~$ # this is how your HPC will look
 ```
 
-After activating the virtual environment, install the Python packages
-needed for the modelling workflows:
+After activating the virtual environment, install the locked Python
+packages for the venv layer:
 ```console
-pip install -r $HOME/github-repos/maf/0-prerequisites/requirements_fir.txt
+pip install --no-deps -r $HOME/github-repos/maf/0-prerequisites/requirements_fir.txt
 ```
+The `--no-deps` flag is intentional: the lock file is complete, and the
+module collection provides the remaining binary dependencies.
 
 EASYMORE, Hydrant, and MeshFlow are installed from their Git remotes.
 EASYMORE contains a large `examples/data` directory, so use a sparse

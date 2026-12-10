@@ -5,8 +5,9 @@
     stack and the saved `scimods` Lmod collection.
  2. Added `cdo`, `eccodes`, and `netcdf-fortran` to the documented
     collection.
- 3. Updated `requirements_fir.txt` and the `scienv` instructions for
-    `StdEnv/2026`; the environment now uses `--system-site-packages`.
+ 3. Replaced `requirements_fir.txt` with an exact lock of the venv
+    packages and updated the `scienv` instructions for `StdEnv/2026`;
+    the environment now uses `--system-site-packages` and `--no-deps`.
  4. Installed EASYMORE, Hydrant, and MeshFlow from their Git remotes.
  5. Added a Jupyter kernel launcher that restores `scimods` before
     starting the `scienv` kernel.

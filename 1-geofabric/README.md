@@ -205,5 +205,4 @@ From a login node, `sbatch` defaults to the `study_settings.py` in your **curren
 ## Questions
 
 - Tool: [github.com/T-Thomp/LakeDelineationTool](https://github.com/T-Thomp/LakeDelineationTool)  
-- TauDEM: [github.com/dtarb/TauDEM](https://github.com/dtarb/TauDEM)  
 - Contact: Tyler Thompson

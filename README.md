@@ -86,38 +86,6 @@ module restore scimods
 > replaces any existing collection with the same name. These modules are
 > necessary for the Python environment to run smoothly (see below).
 
-## Showing the collection in JupyterLab
-The Lmod addon in JupyterLab caches the list of saved collections in the
-Jupyter server process. If `scimods` was saved after JupyterLab started, the
-collection exists but may not appear in the addon's list of collections.
-On the login node, `module savelist` should list `scimods`; if it does not,
-re-run the save step above before refreshing JupyterLab.
-
-After saving the collection, close the `login1` terminal (or the terminal
-running your `ssh login1` session) and open a new terminal in JupyterLab.
-The new terminal runs on the compute node, not on the login node. From that
-terminal, run:
-```console
-runtime="${JUPYTER_RUNTIME_DIR:-$HOME/.local/share/jupyter/runtime}"
-prefix="${JUPYTERHUB_SERVICE_PREFIX:-/user/$USER/}"
-f=$(ls -t "$runtime"/jpserver-*.json | head -1)
-port=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["port"])' "$f")
-token=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["token"])' "$f")
-curl -sS -X POST \
-  -H "Authorization: token $token" \
-  -H "Content-Type: application/json" \
-  -d '{"name":".."}' \
-  "http://localhost:${port}${prefix%/}/module/collections"
-```
-> [!NOTE]
-> The command sends `..` as the collection name on purpose. Lmod rejects
-> names containing a dot, so no collection is created or overwritten. The
-> request only clears the addon's cached list; the Lmod warning it prints is
-> expected.
-
-Reload the JupyterLab page, or close and reopen the Lmod addon panel.
-`scimods` will now appear in the list of collections.
-
 # Python requirements
 ## General
 The [requirements_fir.txt](./0-prerequisites/requirements_fir.txt) file is
@@ -187,5 +155,37 @@ python -m ipykernel install --user --name scienv --display-name "Python (scienv)
 Once added as a kernel, you can select your virtual environment within your
 Jupyter sessions.
 ![Virtual environment within a Jupyter Session](./0-prerequisites/img/jupyter-venv.png)
+
+# Showing the collection in JupyterLab
+The Lmod addon in JupyterLab caches the list of saved collections in the
+Jupyter server process. If `scimods` was saved after JupyterLab started, the
+collection exists but may not appear in the addon's list of collections.
+Before leaving the login node, `module savelist` should list `scimods`; if it
+does not, re-run the save step above.
+
+Once the kernel has been registered, close the terminal session in which the
+Jupyter kernel was installed (the `login1` session). Then open a new terminal
+in JupyterLab; this terminal runs on the compute node, not on the login node.
+From that new terminal, run:
+```console
+runtime="${JUPYTER_RUNTIME_DIR:-$HOME/.local/share/jupyter/runtime}"
+prefix="${JUPYTERHUB_SERVICE_PREFIX:-/user/$USER/}"
+f=$(ls -t "$runtime"/jpserver-*.json | head -1)
+port=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["port"])' "$f")
+token=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["token"])' "$f")
+curl -sS -X POST \
+  -H "Authorization: token $token" \
+  -H "Content-Type: application/json" \
+  -d '{"name":".."}' \
+  "http://localhost:${port}${prefix%/}/module/collections"
+```
+> [!NOTE]
+> The command sends `..` as the collection name on purpose. Lmod rejects
+> names containing a dot, so no collection is created or overwritten. The
+> request only clears the addon's cached list; the Lmod warning it prints is
+> expected.
+
+Reload the JupyterLab page, or close and reopen the Lmod addon panel.
+`scimods` will now appear in the list of collections.
 
 Last edited: December 10, 2026

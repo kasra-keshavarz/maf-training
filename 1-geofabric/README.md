@@ -19,11 +19,11 @@ Standard delineation methods do not explicitly include reservoirs. DEMs are upda
 ### Pipeline sketch
 
 1. **DEM** → TauDEM → original delineated watershed  
-2. **Lake shapefile** + lake raster edit → corrected flow direction raster  
+2. **Lake shapefile** + lake raster edit and optional **outlet override** → corrected flow direction raster  
 3. TauDEM again → intermediate delineated watersheds  
-4. Lake / river intersections, WSC gauges, and optional **outlet override** → pour points  
+4. Lake / river intersections, WSC gauges → pour points  
 5. TauDEM again → final delineated watersheds  
-6. Merge basins → optional basin aggregation → clean geofabric  
+6. Merge basins → clean geofabric → optional basin aggregation  
 
 ### Three TauDEM passes
 

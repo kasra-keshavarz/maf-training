@@ -7,8 +7,8 @@
 #   python -m venv --system-site-packages $HOME/virtual-envs/scienv
 #   pip install --no-deps -r requirements_fir.txt
 #
-# EASYMORE, Hydrant, and MeshFlow are installed separately from their Git
-# remotes; see the main README.
+# EASYMORE, Hydrant, and MeshFlow are installed from their pinned Git
+# commits at the end of this file; no separate install step is needed.
 
 affine==3.0.1+computecanada
 annotated_types==0.8.0+computecanada
@@ -73,3 +73,8 @@ trove_classifiers==2026.9.21.13+computecanada
 typing_extensions==4.16.0+computecanada
 typing_inspection==0.4.5+computecanada
 xarray==2026.9.0+computecanada
+
+# Git-hosted packages, pinned to exact commits
+easymore @ git+https://github.com/ShervanGharari/EASYMORE.git@ed59fcafd87c9e13e4563ad8e43cd04cc20589fc
+hydrant @ git+https://github.com/kasra-keshavarz/hydrant.git@1b320aa0707764f951c44b6ed05498f7f10f54c4
+meshflow @ git+https://github.com/CH-Earth/meshflow.git@5d2a57e8486556be4212d5a6c59186b9f668333e

@@ -1,7 +1,8 @@
 # Modelling the Hydrology of Nepal
-![Satellite image of Nepal and the Himalaya](./0-prerequisites/img/nepal-satellite.jpg)
+![Nepal and its major rivers](./0-prerequisites/img/nepal-hydrology.jpg)
 
-*Nepal and the Himalaya, October 2002 (NASA/MODIS, public domain).*
+*Nepal and its major rivers. Basemap: NASA/MODIS (October 2002, public
+domain); rivers: HydroRIVERS; borders: Natural Earth.*
 
 # Library requirements
 ## General
@@ -76,7 +77,8 @@ module restore scimods
 # Python requirements
 ## General
 The [requirements_fir.txt](./0-prerequisites/requirements_fir.txt) file is
-an exact lock of the packages installed inside the virtual environment. The
+an exact lock of the packages installed inside the virtual environment,
+including EASYMORE, Hydrant, and MeshFlow from pinned Git commits. The
 binary packages from the `scimods` collection (NumPy, SciPy, GDAL, netCDF4,
 MPI, etc.) are provided by the modules and are not duplicated in the lock.
 
@@ -130,72 +132,27 @@ And your shell prompt, should look like this:
 ```
 
 After activating the virtual environment, install the locked Python
-packages for the venv layer:
+packages, including EASYMORE, Hydrant, and MeshFlow, for the venv layer:
 ```console
 pip install --no-deps -r $HOME/github-repos/maf/0-prerequisites/requirements_fir.txt
 ```
 The `--no-deps` flag is intentional: the lock file is complete, and the
 module collection provides the remaining binary dependencies.
 
-EASYMORE, Hydrant, and MeshFlow are installed from their Git remotes.
-EASYMORE contains a large `examples/data` directory, so use a sparse
-checkout to download only the package files:
-```console
-easymore_src="$(mktemp -d)"
-git clone --depth 1 --filter=blob:none --sparse \
-  https://github.com/ShervanGharari/EASYMORE.git "$easymore_src"
-git -C "$easymore_src" sparse-checkout set --skip-checks \
-  src setup.py README.md LICENSE
-pip install --no-deps "$easymore_src"
-rm -rf "$easymore_src"
-```
-
-Install Hydrant and MeshFlow directly from their Git remotes:
-```console
-pip install --no-deps \
-  "hydrant @ git+https://github.com/kasra-keshavarz/hydrant.git@1b320aa0707764f951c44b6ed05498f7f10f54c4" \
-  "meshflow @ git+https://github.com/CH-Earth/meshflow.git@5d2a57e8486556be4212d5a6c59186b9f668333e"
-```
+> [!NOTE]
+> EASYMORE is installed from its upstream Git repository, which includes a
+> large `examples/data` directory (~300 MB). Pip downloads the complete
+> repository, so this step transfers more data than the EASYMORE package
+> itself.
 
 > [!NOTE]
 > `pip check` may report that `easymore` requires `datetime`. This is a
 > metadata error in EASYMORE: the code uses Python's standard-library
 > `datetime` module, so the warning is safe to ignore.
 
-Once `scienv` is ready, create a small kernel launcher. The launcher loads
-`scimods` before starting Python, so the kernel uses the 2026 module stack
-even if JupyterLab itself started with the default collection:
+Once `scienv` is ready, register it as a Jupyter kernel:
 ```console
-cat > $HOME/virtual-envs/scienv/bin/start-kernel.sh <<'EOF'
-#!/bin/bash
-source /cvmfs/soft.computecanada.ca/gentoo/2026/x86-64-v3/usr/share/Lmod/init/bash
-module restore scimods >/dev/null 2>&1 || {
-  echo "ERROR: could not restore the scimods module collection" >&2
-  exit 1
-}
-exec "$HOME/virtual-envs/scienv/bin/python" -m ipykernel_launcher "$@"
-EOF
-chmod +x $HOME/virtual-envs/scienv/bin/start-kernel.sh
-```
-
-Register the launcher as a Jupyter kernel:
-```console
-kernel_dir="$HOME/.local/share/jupyter/kernels/scienv"
-mkdir -p "$kernel_dir"
-cat > "$kernel_dir/kernel.json" <<EOF
-{
-  "argv": [
-    "$HOME/virtual-envs/scienv/bin/start-kernel.sh",
-    "-f",
-    "{connection_file}"
-  ],
-  "display_name": "Python (scienv)",
-  "language": "python",
-  "metadata": {
-    "debugger": true
-  }
-}
-EOF
+python -m ipykernel install --user --name scienv --display-name "Python (scienv)"
 ```
 
 Once added as a kernel, you can select your virtual environment within your

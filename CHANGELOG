@@ -8,9 +8,13 @@
  3. Replaced `requirements_fir.txt` with an exact lock of the venv
     packages and updated the `scienv` instructions for `StdEnv/2026`;
     the environment now uses `--system-site-packages` and `--no-deps`.
- 4. Installed EASYMORE, Hydrant, and MeshFlow from their Git remotes.
- 5. Added a Jupyter kernel launcher that restores `scimods` before
-    starting the `scienv` kernel.
+ 4. Added EASYMORE, Hydrant, and MeshFlow to `requirements_fir.txt` as
+    pinned Git references so they install with the rest of the Python
+    packages.
+ 5. Registered `scienv` as a standard Jupyter kernel; the `scimods`
+    collection must be restored by the user in Jupyter.
+ 6. Updated the README banner to show Nepal's national border and major
+    rivers.
 
 * March 30th, 2024:
  1. The `scipy-stack/2023b` and `ipykernel/2023b` module have been

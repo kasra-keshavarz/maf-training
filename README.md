@@ -201,8 +201,9 @@ The repository is organized as a sequence of training steps:
    preparation for the Karnali basin river network.
 3. [`2-agnostic`](./2-agnostic/README.md) — `gistool` static layers,
    `datatool` ERA5 forcing, and `easymore` basin averaging.
-4. [`3-specific`](./3-specific/README.md) — `MESHFlow` MESH model setup and
-   a validated five-day `MESH` smoke test.
+4. [`3-specific`](./3-specific/README.md) — `MESHFlow` MESH model setup.
+5. [`4-mesh`](./4-mesh/README.md) — compile `MESH`, run the full-year ERA5
+   simulation, and extract hourly `QO` to NetCDF.
 
 The current Nepal training focuses on the Karnali basin and uses the
 geofabric under `/project/rrg-alpie/data/misc-data/Nepal_Training`, MODIS

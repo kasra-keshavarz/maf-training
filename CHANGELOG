@@ -1,5 +1,20 @@
 # Changelog
 
+* December 10th, 2026:
+  1. Added the `4-mesh` step with instructions to compile MESH-Dev on a
+     login node with `make netcdf gfortran`, copy `sa_mesh` into the Nepal
+     model setup, and run the full-year ERA5 simulation on a compute node.
+  2. Enabled hourly `QO` output from the `3-specific` notebook and
+     documented extracting it to `results/QO_hourly.nc`.
+  3. Linked the `3-specific` full-year run and MESH executable notes to
+     `4-mesh`.
+  4. Updated the MESHFlow GRU parameters to the FIAT publication defaults
+     and set `ITCG = 1`; the full-year 1980 run now completes normally and
+     produces hourly `QO` output.
+  5. Simplified the `3-specific` notebook to the MESH setup-generation
+     workflow and documented the ERA5 measurement heights and
+     precipitation units.
+
 * December 9th, 2026:
  1. Updated the DRAC Fir HPC module instructions to the `StdEnv/2026`
     stack and the saved `scimods` Lmod collection.

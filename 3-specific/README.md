@@ -53,8 +53,7 @@ notebook:
 1. Reads the geofabric, MODIS land-cover fractions, and EASYMORE ERA5
    forcing.
 2. Builds the MESH drainage database and forcing files with MESHFlow.
-3. Validates the generated drainage database and forcing files.
-4. Optionally runs a five-day MESH smoke test.
+3. Enables hourly `QO` output in `outputs_balance.txt`.
 
 The default configuration is:
 
@@ -71,10 +70,25 @@ The default configuration is:
 | Simulation period | 1980-01-01 00:00:00 to 1980-12-31 23:00:00 |
 | Forcing/model time zone | `UTC` |
 | MESH dimension names | `NGRU` for GRUs, `subbasin` for HRUs |
+| Measurement heights | 10 m wind, 10 m temperature/humidity, 50 m CLASS blending height (`ZBLD`) |
+| GRU parameters | FIAT publication defaults: broadleaf `sdep = 4.1`, split mixed forest, shrubland/wetland classes, urban/water overrides |
+| Temperature iteration | `ITCG = 1` (bisection) for stable snow-covered ground temperatures |
 
 `forcing_time_zone` and `model_time_zone` are both set to `UTC`. This avoids
 a fractional-hour time shift for Nepal Standard Time (UTC+05:45) and keeps
 the forcing dates aligned with the simulation dates.
+
+ERA5 `pptrate` is stored in kg m⁻² s⁻¹, which is numerically identical to
+mm s⁻¹ for water. MESHFlow therefore uses `millimeter / second` for both the
+input and output precipitation units.
+
+The GRU parameter choices follow the FIAT publication test cases
+(`camels-spat-headwaters/single-basin-fractional-gru`): broadleaf
+`sdep = 4.1`, a split mixed-forest GRU, shrubland/wetland classes, and the
+published urban and water overrides. Crop `LAMN` is explicitly set to 0,
+and the urban GRU uses `zsnl = 0.5`. The run options also use `ITCG = 1`;
+the default Newton-Raphson scheme (`ITCG = 2`) can diverge in snow-covered
+high-elevation tiles.
 
 # Outputs
 
@@ -90,44 +104,25 @@ $HOME/scratch/nepal/mesh-instance-nepal/
 ├── MESH_input_soil_levels.txt
 ├── MESH_input_streamflow.txt
 ├── MESH_input_reservoir.txt
+├── outputs_balance.txt
 ├── forcing_files_list.txt
 ├── forcings/
 │   └── nepal_era5_remapped_..._1980MM.nc   (12 files)
 └── results/
 ```
 
-To run the full year with a MESH executable:
+To compile the MESH executable and run the full year, follow
+[`4-mesh`](../4-mesh/README.md). The generated run options already cover the
+full 1980 simulation.
 
-```console
-cd $HOME/scratch/nepal/mesh-instance-nepal
-/path/to/sa_mesh
-```
+# Full-year validation
 
-The generated run options already cover the full 1980 simulation. Use the
-five-day smoke test in the notebook first if you are validating a new
-environment.
-
-# Validation results
-
-The Karnali basin setup was validated with MESHFlow `0.2.0-dev` and the
-MESH `sa_mesh` executable:
-
-- Drainage database: **348 subbasins**, **15 land-cover GRUs + 1 dummy**,
-  5 river classes, 1 outlet (`Next = 0` at the outlet), and
-  **44,257 km²** total area in the equal-area projection.
-- GRU fractions match the MODIS land-cover CSV exactly, and each subbasin's
-  fractions sum to 1.0.
-- Channel length and slope match `Length` and `Slope` from
-  `streams_aggregated.shp`.
-- Forcing: 12 monthly files, 348 subbasins, 8,784 hourly time steps, seven
-  variables, and the forcing basin order matches the drainage database.
-- Five-day MESH smoke test (1–5 January 1980): the model terminated
-  normally with return code 0 and produced `results/RFF_H_GRD.nc`.
-  Basin water-balance totals were approximately 18.91 mm precipitation,
-  2.52 mm evapotranspiration, 0.041 mm total runoff, and 14.77 mm change in
-  storage.
-
-The outlet `Next` warning is expected for the terminal outlet.
+The full-year 1980 run completes normally with `ITCG = 1` and writes
+`results/RFF_H_GRD.nc` and `results/QO_H_GRD.nc`. The basin water balance is
+1,515.99 mm precipitation, 544.42 mm evapotranspiration, 752.68 mm runoff,
+and +225.32 mm storage change. `QO_H_GRD.nc` contains 8,783 hourly records
+(end-of-step output) for 348 subbasins. The QO-only extraction command is in
+[`4-mesh`](../4-mesh/README.md).
 
 # MESHFlow version note
 
@@ -152,17 +147,13 @@ CLASS setup, but they require manual work to map to MESH soil parameters.
 # Troubleshooting
 
 - Run `module restore scimods` and activate the Python environment before
-  launching the notebook. The MESH binary itself is linked against the
-  `StdEnv/2023` libraries; the notebook calls a prebuilt `sa_mesh` if it is
-  available at `$HOME/github-repos/MESH-Dev/sa_mesh`.
+  launching the notebook. The MESH executable is not part of MESHFlow;
+  compile it with [`4-mesh`](../4-mesh/README.md).
 - If `MESHFlow` warns that a forcing directory already exists, it is
   overwriting the previous forcing files. This is expected when re-running
   the notebook.
 - If MESH stops with `Error converting channel routing parameter FLZ`, the
   installed MESHFlow is older than commit `ec5b98e`. Reinstall the pinned
   version from `0-prerequisites/requirements_fir.txt`.
-- The notebook's five-day validation writes to
-  `$HOME/scratch/nepal/mesh-validation-5day/` so the full-year setup in
-  `mesh-instance-nepal/` is not modified.
 
 Last edited: December 10, 2026

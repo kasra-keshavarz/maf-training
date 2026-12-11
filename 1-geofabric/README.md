@@ -182,8 +182,8 @@ Confirm modules, `VENV`, and `#SBATCH --account` in `Delineation-Workflow.slurm`
 |------|----------------|
 | Account | Checked-in account is `rrg-alpie` — change it if you cannot use that allocation |
 | Scale | Original ask: 250 tasks, 5 GB each, 5 hours |
-| Small DEM test | Start with `--ntasks=8` and `--time=01:00:00` |
-| `FLOWPATH_NCORES` | Set to `4` |
+| Small DEM test | Start with `--ntasks=16` and `--time=01:00:00` |
+| `FLOWPATH_NCORES` | Set to `2` |
 | `VENV` | Should be `~/virtual-envs/scienv/bin/activate` |
 
 ---

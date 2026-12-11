@@ -32,6 +32,12 @@ extract () {
   jq -r "$(cat $jqScript) $func" $conf;
 }
 
+# Expand environment variables (e.g., $HOME, $SLURM_TMPDIR) that are
+# written as literal strings in the JSON configuration file.
+expand_vars () {
+  envsubst '$HOME $SCRATCH $SLURM_TMPDIR $USER $PWD'
+}
+
 array_to_csv() {
   # ChatGPT prompt: Give me a bash function to convert a bash array to
   # comma-delimited strings
@@ -94,7 +100,7 @@ mapfile -t indeps < <(extract "select_independants(.order)")
 for sec in "${indeps[@]}"; do
 
   # select the executable and related arguments
-  executable=$(extract ".exec.${sec}")
+  executable=$(extract ".exec.${sec}" | expand_vars)
   # check how many sets of `args` are provided for each `section`
   iters=$(extract "count(.args.${sec})")
 
@@ -103,7 +109,7 @@ for sec in "${indeps[@]}"; do
     # index
     idx=$(( i - 1 )) # since JSON/jq array indices start from 0
     # argument value
-    arg=$(extract "parse_args(.args.${sec}[$idx])")
+    arg=$(extract "parse_args(.args.${sec}[$idx])" | expand_vars)
     # executing
     $executable $arg >> $log 2>&1;
     # relevant message
@@ -132,7 +138,7 @@ for iter in $(seq 1 $dep_iters); do
   sec="${deps[$idx]}"
 
   # select executable and run the process
-  executable=$(extract ".exec.${sec}")
+  executable=$(extract ".exec.${sec}" | expand_vars)
   
   # check number of iterations required for each `$deps` process
   sub_iters=$(extract "count(.args.${sec})")
@@ -142,7 +148,7 @@ for iter in $(seq 1 $dep_iters); do
     sub_idx=$(( $sub_iter - 1 ))
 
     # argument
-    arg=$(extract "parse_args(.args.${sec}[$sub_idx])")
+    arg=$(extract "parse_args(.args.${sec}[$sub_idx])" | expand_vars)
 
     # executation part 
     # if parent process

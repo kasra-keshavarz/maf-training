@@ -53,7 +53,7 @@ $HOME/github-repos/gistool/extract-gis.sh --dataset=merit-hydro \
   --lon-lims=80.05,88.20 \
   --output-dir=$HOME/scratch/nepal/dem \
   --prefix=nepal_ \
-  --cache=$HOME/scratch/nepal/cache \
+  --cache=$HOME/scratch/nepal/cache/dem \
   --cluster=$HOME/github-repos/gistool/etc/clusters/drac.json \
   -j;
 ```
@@ -63,15 +63,18 @@ builds a virtual mosaic, and subsets it to the requested extent. The command
 takes about a minute and writes a single file:
 
 ```console
-$HOME/scratch/nepal/dem/nepal_dem.tif
+$HOME/scratch/nepal/dem/nepal_elv.tif
 ```
 
-The file is about 1.4 GB. Keep it in that location; steps 1, 2, and 3 use
-this DEM later in the training.
+The exact file size depends on the requested extent; for Nepal it is a few
+tens of megabytes. The basin-level mean elevation is produced separately by
+the `gistool` workflow in [`2-agnostic`](../2-agnostic/README.md), which uses
+the same MERIT-Hydro `elv` layer but supplies the geofabric shapefile.
 
 > [!NOTE]
-> GISTool loads its own module stack for the extraction. If you use
-> `scimods` in the same shell, run `module restore scimods` afterwards
+> GISTool loads its own module stack for the extraction. Running it as a
+> command does not change the module stack of your current shell. If you
+> source the recipe directly, run `module restore scimods` afterwards
 > before returning to the Python environment.
 
 Last edited: December 10, 2026

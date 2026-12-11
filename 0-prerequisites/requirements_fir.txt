@@ -77,4 +77,4 @@ xarray==2026.9.0+computecanada
 # Git-hosted packages, pinned to exact commits
 easymore @ git+https://github.com/ShervanGharari/EASYMORE.git@ed59fcafd87c9e13e4563ad8e43cd04cc20589fc
 hydrant @ git+https://github.com/kasra-keshavarz/hydrant.git@1b320aa0707764f951c44b6ed05498f7f10f54c4
-meshflow @ git+https://github.com/CH-Earth/meshflow.git@5d2a57e8486556be4212d5a6c59186b9f668333e
+meshflow @ git+https://github.com/CH-Earth/meshflow.git@ec5b98e3215e6d4bf0d36539ec35370dd497c5c4

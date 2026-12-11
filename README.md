@@ -101,7 +101,7 @@ MPI, etc.) are provided by the modules and are not duplicated in the lock.
 
 To download this repository on the `$HOME` directory:
 ```console
-git clone https://github.com/kasra-keshavarz/maf-training.git $HOME/github-repos/maf
+git clone https://github.com/kasra-keshavarz/maf-training.git $HOME/github-repos/maf-training
 ```
 
 > [!TIP]
@@ -131,7 +131,7 @@ And your shell prompt, should look like this:
 After activating the virtual environment, install the locked Python
 packages, including EASYMORE, Hydrant, and MeshFlow, for the venv layer:
 ```console
-pip install --no-deps -r $HOME/github-repos/maf/0-prerequisites/requirements_fir.txt
+pip install --no-deps -r $HOME/github-repos/maf-training/0-prerequisites/requirements_fir.txt
 ```
 The `--no-deps` flag is intentional: the lock file is complete, and the
 module collection provides the remaining binary dependencies.
@@ -187,5 +187,22 @@ curl -sS -X POST \
 
 Reload the JupyterLab page, or close and reopen the Lmod addon panel.
 `scimods` will now appear in the list of collections.
+
+# Training workflow
+
+The repository is organized as a sequence of training steps:
+
+1. [`0-prerequisites`](./0-prerequisites/README.md) — module collection,
+   Python environment, and Jupyter kernel setup.
+2. [`1-geofabric`](./1-geofabric/README.md) — geospatial fabric
+   preparation and the Nepal river network.
+3. [`2-agnostic`](./2-agnostic/README.md) — `gistool` static layers,
+   `datatool` ERA5 forcing, and `easymore` basin averaging.
+4. [`3-specific`](./3-specific/README.md) — `MESHFlow` MESH model setup and
+   a validated five-day `MESH` smoke test.
+
+The current Nepal training uses the geofabric under
+`/project/rrg-alpie/data/misc-data/Nepal_Training`, MODIS land cover for
+2015, and ERA5 forcing for all of 1980.
 
 Last edited: December 10, 2026

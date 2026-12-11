@@ -68,15 +68,20 @@ The default configuration is:
 | Forcing files | 12 monthly EASYMORE files |
 | Forcing variables | `airpres`, `spechum`, `airtemp`, `windspd`, `pptrate`, `SWRadAtm`, `LWRadAtm` |
 | Simulation period | 1980-01-01 00:00:00 to 1980-12-31 23:00:00 |
-| Forcing/model time zone | `UTC` |
+| Forcing/model time zone | `UTC` (simplifying assumption; see below) |
 | MESH dimension names | `NGRU` for GRUs, `subbasin` for HRUs |
 | Measurement heights | 10 m wind, 10 m temperature/humidity, 50 m CLASS blending height (`ZBLD`) |
 | GRU parameters | FIAT publication defaults: broadleaf `sdep = 4.1`, split mixed forest, shrubland/wetland classes, urban/water overrides |
 | Temperature iteration | `ITCG = 1` (bisection) for stable snow-covered ground temperatures |
 
-`forcing_time_zone` and `model_time_zone` are both set to `UTC`. This avoids
-a fractional-hour time shift for Nepal Standard Time (UTC+05:45) and keeps
-the forcing dates aligned with the simulation dates.
+> [!CAUTION]
+> `forcing_time_zone` and `model_time_zone` are both set to `UTC`. This is a
+> simplifying assumption: it avoids a fractional-hour time shift for Nepal
+> Standard Time (UTC+05:45) and keeps the forcing dates aligned with the
+> simulation dates. On a real run for Nepal you would need to adjust the time
+> zone to Nepal Standard Time. MESH does not currently support the 45-minute
+> offset, but fractional-hour time shifts are expected to be supported in the
+> near future.
 
 ERA5 `pptrate` is stored in kg m⁻² s⁻¹, which is numerically identical to
 mm s⁻¹ for water. MESHFlow therefore uses `millimeter / second` for both the

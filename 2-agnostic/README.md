@@ -12,6 +12,8 @@ The Karnali basin geofabric used throughout this material is:
 ```console
 /project/rrg-alpie/data/misc-data/Nepal_Training/basins_aggregated.shp
 ```
+> [!NOTE]
+> This layer is produced in step #1!
 
 It contains 348 sub-basins in `EPSG:4326`, and the polygon identifier
 column is `LINKNO`. The basin polygons range from about 80.56°E to
@@ -145,8 +147,7 @@ about `$HOME/empty_dir` already existing is harmless.
 The MODIS land-cover products are available under
 `/project/rrg-alpie/data/geospatial-data/MODIS`. This training uses the
 `MCD12Q1.061` collection (the most recent MODIS land-cover collection) for
-2015, which is the same reference year used in the previous training
-material. The command extracts the fraction of every land-cover class
+2015. The command extracts the fraction of every land-cover class
 inside each basin:
 
 ```console
@@ -182,9 +183,8 @@ listed in
 For the Karnali basin, classes 1, 2, 4–13, and 15–17 are present, so the CSV contains
 `frac_1`, `frac_2`, `frac_4`–`frac_13`, and `frac_15`–`frac_17`. Classes 3
 (Deciduous Needleleaf Forests) and 14 (Cropland/Natural Vegetation Mosaics)
-do not occur in this extent, so `exactextractr` does not create columns for
-them; add zero-filled columns if a fixed 17-class schema is required.
-Class 255 (unclassified) does not occur in the extracted raster.
+do not occur in this extent. Class 255 (unclassified) does not occur in the
+extracted raster.
 
 > [!IMPORTANT]
 > `--start-date` and `--end-date` must be complete dates, for example

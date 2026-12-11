@@ -211,7 +211,11 @@ From a login node, `sbatch` defaults to the `study_settings.py` in your **curren
 
 ### 8. Verify the results
 
-1. Using basinTrimming.ipynb extract the study domain from the rectangle
+1. Ensure modules are loaded in Jupyter
+
+<img width="1540" height="971" alt="image" src="https://github.com/user-attachments/assets/b7be5133-0baf-4aed-815d-1743e5a624c2" />
+
+3. Using basinTrimming.ipynb extract the study domain from the rectangle. (Ensure kernel is running)
 
 ```python
 POUR_POINT_LAT = 28.6492

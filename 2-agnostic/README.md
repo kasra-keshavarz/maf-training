@@ -30,7 +30,7 @@ The tools used in this directory are:
    and calculates zonal statistics for the geofabric polygons.
 
 2. `datatool` (version 0.7.3-dev):
-   https://www.github.com/kasra-keshavarz/datatool
+   https://github.com/CH-Earth/datatool
 
    Prepares meteorological datasets by subsetting geographical and
    temporal extents.
@@ -255,6 +255,23 @@ The ERA5 data are available under
 | precipitation rate | `pptrate` | kg m⁻² s⁻¹ |
 | downward short-wave radiation | `SWRadAtm` | W m⁻² |
 | downward long-wave radiation | `LWRadAtm` | W m⁻² |
+
+### Clone `datatool`
+
+The command below runs `$HOME/github-repos/datatool/extract-dataset.sh`,
+so clone `datatool` there once before running it:
+
+```console
+mkdir -p $HOME/github-repos
+git clone https://github.com/CH-Earth/datatool.git \
+  $HOME/github-repos/datatool
+```
+
+> [!TIP]
+> If `$HOME/github-repos/datatool` already exists, update it with
+> `git -C $HOME/github-repos/datatool pull` instead of cloning it again.
+> The `main` branch is version `0.7.3-dev`, which matches the version used
+> in this training.
 
 The command below extracts all twelve monthly ERA5 files for 1980. This
 is the default forcing period for the training; users run MESH for one

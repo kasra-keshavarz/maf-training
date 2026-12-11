@@ -150,7 +150,7 @@ LAKE_TYPES_MUST_MATCH = False
 INPUT_GAUGES = [
     {
         "name": "Gauges",
-        "path": Path("~/github-repos/MAF/1-geofabric/setup/KRB_hydro_Stations_Details.csv"),
+        "path": Path("~/github-repos/MAF-training/1-geofabric/setup/KRB_hydro_Stations_Details.csv"),
         "columns": {"id": "StationNo", "name": "Name of th", "latitude": "Latitude", "longitude": "Longitude"}
     },
 ]

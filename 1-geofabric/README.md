@@ -54,7 +54,7 @@ module restore scimods
 cd $HOME/github-repos/TauDEM
 mv config.cmake config.cmake.arm
 mkdir build && cd build
-cmake .. -DCMAKE_INSTALL_PREFIX="$HOME/.local/bin/taudem"
+cmake .. -DCMAKE_INSTALL_PREFIX="$HOME/.local/bin"
 cmake --build . -j 2
 cmake --install .
 ls ~/.local/bin/taudem

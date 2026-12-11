@@ -209,6 +209,24 @@ From a login node, `sbatch` defaults to the `study_settings.py` in your **curren
 
 ---
 
+### 8. Verify the results
+
+1. Using basinTrimming.ipynb extract the study domain from the rectangle
+
+```python
+POUR_POINT_LAT = 28.6492
+POUR_POINT_LON = 81.2882
+INPUT_STREAMS = "~/scratch/nepal/outputs/final/streams_aggregated.shp"
+INPUT_BASINS = "~/scratch/nepal/outputs/final/basins_aggregated.shp"
+OUTPUT_STREAMS = "~/scratch/nepal/outputs/final/streams_trimmed.shp"
+OUTPUT_BASINS = "~/scratch/nepal/outputs/final/basins_trimmed.shp"
+POUR_POINT_LAT = 28.6492
+POUR_POINT_LON = 81.2882
+
+```
+
+---
+
 ## Questions
 
 - Tool: [github.com/T-Thomp/LakeDelineationTool](https://github.com/T-Thomp/LakeDelineationTool)  

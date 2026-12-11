@@ -109,6 +109,8 @@ cp study_settings.example.py study_settings.py
 
 If you want a project folder, create one and move `study_settings.py` into it.
 
+For this tutorial add it to the scratch folder where the DEM was saved.
+
 Set at least:
 
 | Setting | Notes |
@@ -122,39 +124,37 @@ Set at least:
 
 Keep large rasters on **project storage** or **scratch**, not a small home quota.
 
-#### Example (Bow River around Calgary)
+#### Example (For Nepal)
 
 Recommended: set `LAKE_DELINEATION_ROOT` to the study folder.
 
 ```python
 from pathlib import Path
 
-LAKE_DELINEATION_ROOT = Path("root/folder/path").expanduser()
+LAKE_DELINEATION_ROOT = Path("~/scratch/nepal")
 
-INPUT_DEM = Path("path/to/dem.tif").expanduser()
-STREAM_THRESHOLD = 5555
+INPUT_DEM = Path("dem/nepal_elv.tif")
+STREAM_THRESHOLD = 617
 MIN_SUB_AREA = 100.0
 
-INPUT_LAKES = Path("path/to/lakes.shp").expanduser()
+INPUT_LAKES = Path("~/projects/rrg-alpie/tylerrt/hydrolakes/HydroLAKES_polys_v10.shp")
 LAKE_COLUMNS = {
     "id": "Hylak_id",
     "area": "Lake_area",
     "type": "Lake_type",
 }
-LAKE_MIN_AREA_SQKM = 50.0
-LAKE_KEEP_TYPES = (2, 3)
+LAKE_MIN_AREA_SQKM = 1.0
+LAKE_KEEP_TYPES = (2,3)
 LAKE_TYPES_MUST_MATCH = False
 
 INPUT_GAUGES = [
     {
-        "name": "HYDAT",
-        "path": Path("path/to/hydat.sqlite3").expanduser(),
+        "name": "Gauges",
+        "path": Path("~/github-repos/MAF/1-geofabric/setup/KRB_hydro_Stations_Details.csv"),
+        "columns": {"id": "StationNo", "name": "Name of th", "latitude": "Latitude", "longitude": "Longitude"}
     },
-    # {"name": "provincial", "path": Path("provincial_gauges.shp"),
-    #  "columns": {"id": "STN_ID", "name": "STN_NAME"}},
-    # {"name": "extra", "path": Path("extra_gauges.csv"),
-    #  "columns": {"id": "id", "name": "station", "latitude": "lat", "longitude": "lon"}},
 ]
+
 ```
 
 #### Disclaimers

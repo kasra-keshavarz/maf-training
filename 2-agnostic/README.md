@@ -195,7 +195,7 @@ The `MCD12Q1.006` collection also works by changing `--variable` to
 `MCD12Q1.006`. Do not add `--include-na` for land cover unless a separate
 `frac_9999` column is desired; the default excludes missing raster cells.
 
-## 3. `gistool` — soil classes (optional MESH input)
+## 3. `gistool` — soil classes (extra practice)
 
 MESH setups often need a dominant soil class for every basin. The USDA
 soil texture map is available under
@@ -231,14 +231,13 @@ Outputs:
 For the Nepal geofabric, the extracted majority classes are `0` (no data)
 in 14 basins, `2` (Clay loam) in 113 basins, `3` (Loam) in 93 basins, and
 `8` (Sandy loam) in 128 basins. The 14 basins with class `0` may need a
-manual assignment or a different soil source before they are used in a
-MESH setup.
+manual assignment or a different soil source if this layer is used for
+further analysis.
 
 > [!NOTE]
 > This layer was not part of the original MERIT-Hydro/MODIS request. It is
-> included because the previous training configuration prepared it and
-> because dominant soil classes are commonly used in MESH setups. It is an
-> optional addition to the two land-surface layers above.
+> included as an extra practice test and to give us an idea of the soil
+> texture conditions in Nepal. It is optional.
 
 ## 4. `datatool` — ERA5 forcing for MESH
 

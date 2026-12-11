@@ -1,13 +1,13 @@
 # Introduction
 
 This directory automates the "model-agnostic" part of setting up
-hydrological models for the Nepal training. It runs `gistool`, `datatool`,
-and `easymore` to prepare the static geospatial layers, the meteorological
-forcing, and the basin-averaged forcing, respectively. Below, each workflow
-is explained and the commands that were validated for the Nepal geofabric
-are given.
+hydrological models for the Nepal training, with a focus on the Karnali
+basin. It runs `gistool`, `datatool`, and `easymore` to prepare the static
+geospatial layers, the meteorological forcing, and the basin-averaged
+forcing, respectively. Below, each workflow is explained and the commands
+that were validated for the Karnali basin geofabric are given.
 
-The Nepal geofabric used throughout this material is:
+The Karnali basin geofabric used throughout this material is:
 
 ```console
 /project/rrg-alpie/data/misc-data/Nepal_Training/basins_aggregated.shp
@@ -16,6 +16,7 @@ The Nepal geofabric used throughout this material is:
 It contains 348 sub-basins in `EPSG:4326`, and the polygon identifier
 column is `LINKNO`. The basin polygons range from about 80.56°E to
 83.68°E and 28.34°N to 30.45°N, with a total area of about 44,100 km².
+This is the Karnali basin in western Nepal.
 
 The tools used in this directory are:
 
@@ -109,7 +110,7 @@ $HOME/scratch/nepal/
 MERIT-Hydro is available on Fir under
 `/project/rrg-alpie/data/geospatial-data/MERIT-Hydro`. The `elv` variable is
 the elevation layer. The command below subsets the relevant 30° × 30°
-tiles (for Nepal, `n00e060` and `n30e060`), builds a virtual mosaic,
+tiles (for the Karnali basin, `n00e060` and `n30e060`), builds a virtual mosaic,
 subsets it to the geofabric extent, writes a GeoTIFF, and calculates the
 mean elevation for every basin:
 
@@ -178,7 +179,7 @@ Outputs:
 The class values follow the MODIS IGBP classification; the names are
 listed in
 `$HOME/github-repos/gistool/var/repos/builtin/recipes/modis/modis_classes.csv`.
-For Nepal, classes 1, 2, 4–13, and 15–17 are present, so the CSV contains
+For the Karnali basin, classes 1, 2, 4–13, and 15–17 are present, so the CSV contains
 `frac_1`, `frac_2`, `frac_4`–`frac_13`, and `frac_15`–`frac_17`. Classes 3
 (Deciduous Needleleaf Forests) and 14 (Cropland/Natural Vegetation Mosaics)
 do not occur in this extent, so `exactextractr` does not create columns for
@@ -228,7 +229,7 @@ Outputs:
   `5` Sand, `6` Sandy clay, `7` Sandy clay loam, `8` Sandy loam,
   `9` Silt, `10` Silty clay, `11` Silty clay loam, `12` Silt loam.
 
-For the Nepal geofabric, the extracted majority classes are `0` (no data)
+For the Karnali basin geofabric, the extracted majority classes are `0` (no data)
 in 14 basins, `2` (Clay loam) in 113 basins, `3` (Loam) in 93 basins, and
 `8` (Sandy loam) in 128 basins. The 14 basins with class `0` may need a
 manual assignment or a different soil source if this layer is used for
@@ -358,9 +359,9 @@ queue is busy, run the five individual commands above instead. Job logs
 from the orchestrator runs are written under `$HOME/.gistool/` and
 `$HOME/.datatool/`.
 
-# Results obtained for the Nepal geofabric
+# Results obtained for the Karnali basin geofabric
 
-The commands above were validated with the Nepal geofabric on Fir:
+The commands above were validated with the Karnali basin geofabric on Fir:
 
 | Output | Size/shape | Notes |
 |--------|------------|-------|
@@ -388,8 +389,8 @@ The commands above were validated with the Nepal geofabric on Fir:
   packages themselves are copied from the shared cache rather than
   downloaded.
 - The MODIS global mosaic step can print
-  `PROJ: sinu: Invalid latitude` warnings for polar tiles. The Nepal
-  subset and statistics are unaffected.
+  `PROJ: sinu: Invalid latitude` warnings for polar tiles. The Karnali
+  basin subset and statistics are unaffected.
 - The MERIT-Hydro recipe uses `$HOME/empty_dir` as a cleanup helper and
   removes the `--cache` directory at the end. Use a dedicated cache path
   for every run.

@@ -1,8 +1,9 @@
 # Description
 
-This directory contains the model-specific stage of the Nepal training. It
-uses the `MESHFlow` Python package to build a complete `MESH` model setup
-from the model-agnostic products prepared in [`2-agnostic`](../2-agnostic/README.md).
+This directory contains the model-specific stage of the Nepal training,
+focused on the Karnali basin. It uses the `MESHFlow` Python package to
+build a complete `MESH` model setup from the model-agnostic products
+prepared in [`2-agnostic`](../2-agnostic/README.md).
 
 The current workflow is in:
 
@@ -29,10 +30,10 @@ The geofabric is read directly from:
 └── streams_aggregated.shp
 ```
 
-Both shapefiles use `LINKNO` as the unique basin/river identifier and
-`DSLINKNO` as the downstream identifier (`-9999` for the outlet). The
-streams layer provides `Length` (m), `Slope`, and `strmOrder` for the MESH
-drainage database.
+This is the Karnali basin in western Nepal. Both shapefiles use `LINKNO`
+as the unique basin/river identifier and `DSLINKNO` as the downstream
+identifier (`-9999` for the outlet). The streams layer provides `Length`
+(m), `Slope`, and `strmOrder` for the MESH drainage database.
 
 Load the environment before starting Jupyter or running the notebook:
 
@@ -63,7 +64,7 @@ The default configuration is:
 | Downstream ID | `DSLINKNO` |
 | Outlet sentinel | `-9999` |
 | Land-cover mode | `fractional` |
-| MODIS land-cover classes | 15 classes present in Nepal |
+| MODIS land-cover classes | 15 classes present in the Karnali basin |
 | Number of GRUs | 15 land-cover GRUs + 1 dummy (`NGRU = 16`) |
 | Forcing files | 12 monthly EASYMORE files |
 | Forcing variables | `airpres`, `spechum`, `airtemp`, `windspd`, `pptrate`, `SWRadAtm`, `LWRadAtm` |
@@ -108,8 +109,8 @@ environment.
 
 # Validation results
 
-The Nepal setup was validated with MESHFlow `0.2.0-dev` and the MESH
-`sa_mesh` executable:
+The Karnali basin setup was validated with MESHFlow `0.2.0-dev` and the
+MESH `sa_mesh` executable:
 
 - Drainage database: **348 subbasins**, **15 land-cover GRUs + 1 dummy**,
   5 river classes, 1 outlet (`Next = 0` at the outlet), and

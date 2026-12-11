@@ -1,8 +1,11 @@
-# Modelling the Hydrology of Nepal
+# Modelling the Hydrology of the Karnali Basin, Nepal
 ![Nepal and its major rivers](./0-prerequisites/img/nepal-hydrology.jpg)
 
 *Nepal and its major rivers. Basemap: NASA/MODIS (October 2002, public
 domain); rivers: HydroRIVERS; borders: Natural Earth.*
+
+This training focuses on the Karnali basin in western Nepal. The geofabric
+contains 348 sub-basins and covers about 44,100 km².
 
 # Getting started
 Due to the way JupyterLab is configured on Fir, the Python virtual
@@ -195,14 +198,14 @@ The repository is organized as a sequence of training steps:
 1. [`0-prerequisites`](./0-prerequisites/README.md) — module collection,
    Python environment, and Jupyter kernel setup.
 2. [`1-geofabric`](./1-geofabric/README.md) — geospatial fabric
-   preparation and the Nepal river network.
+   preparation for the Karnali basin river network.
 3. [`2-agnostic`](./2-agnostic/README.md) — `gistool` static layers,
    `datatool` ERA5 forcing, and `easymore` basin averaging.
 4. [`3-specific`](./3-specific/README.md) — `MESHFlow` MESH model setup and
    a validated five-day `MESH` smoke test.
 
-The current Nepal training uses the geofabric under
-`/project/rrg-alpie/data/misc-data/Nepal_Training`, MODIS land cover for
-2015, and ERA5 forcing for all of 1980.
+The current Nepal training focuses on the Karnali basin and uses the
+geofabric under `/project/rrg-alpie/data/misc-data/Nepal_Training`, MODIS
+land cover for 2015, and ERA5 forcing for all of 1980.
 
 Last edited: December 10, 2026

@@ -1,6 +1,7 @@
 # Description
 
-This directory contains the prerequisite material for the Nepal training:
+This directory contains the prerequisite material for the Nepal training,
+which focuses on the Karnali basin in western Nepal:
 
 - [`requirements_fir.txt`](./requirements_fir.txt): exact lock of the Python
   packages installed in the `scienv` virtual environment on Fir, including
@@ -18,7 +19,8 @@ The geospatial fabric and model setup steps (directories `1-geofabric`,
 Nepal. The MERIT-Hydro DEM is available on Fir under
 `/project/rrg-alpie/data/geospatial-data/MERIT-Hydro/`. GISTool selects
 all MERIT-Hydro tiles that overlap Nepal and merges them into a single
-GeoTIFF in one command.
+GeoTIFF in one command. The training itself focuses on the Karnali basin;
+the DEM extraction here covers the wider Nepal extent.
 
 ## Clone GISTool
 

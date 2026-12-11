@@ -49,15 +49,13 @@ On a login node:
 git clone https://github.com/dtarb/TauDEM.git $HOME/github-repos/TauDEM
 ```
 
-On a compute node:
-
 ```bash
 module restore scimods
 cd $HOME/github-repos/TauDEM
 mv config.cmake config.cmake.arm
 mkdir build && cd build
 cmake .. -DCMAKE_INSTALL_PREFIX="$HOME/.local/bin/taudem"
-cmake --build . -j 4
+cmake --build . -j 2
 cmake --install .
 ls ~/.local/bin/taudem
 ```
